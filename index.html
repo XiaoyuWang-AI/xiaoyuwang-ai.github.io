@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiaoyu Wang (王笑宇) · Tongji University</title>
+<meta name="author" content="Xiaoyu Wang (王笑宇)">
+<meta name="description" content="Xiaoyu Wang (王笑宇) at Tongji University. Research interests in composed image retrieval and robotics. Try an illustrated example of image search with language.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='23' height='23' rx='5' fill='%23292824'/%3E%3Ccircle cx='21' cy='11' r='10' fill='%23e2532d'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#fbfaf6;--ink:#242521;--muted:#65675f;--rule:#d9d9cf;--accent:#b83d1e;--sans:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;--serif:Georgia,"Times New Roman","Songti SC",serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#9a9a8f}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #285eb4;outline-offset:4px}
+h1,h2,h3,p,figure,ol{margin:0}
+svg{display:block}svg.defs{position:absolute;overflow:hidden;width:0;height:0}
+.wrap{max-width:1248px;margin:0 auto;padding-inline:clamp(24px,5vw,64px)}
+header,nav,.brand,.contact,footer,.cap,.trigger,.query,.query-buttons,summary{display:flex;align-items:center}
+header,footer,.cap{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--rule)}
+.brand,nav a,.contact a,footer a{text-decoration:none}
+.brand{gap:12px;font-weight:650;font-size:18px;letter-spacing:-.4px}
+nav{gap:30px;font-size:14px;font-weight:500}
+#lang{border:1px solid #c9c9c0;border-radius:24px;padding:4px 12px;font-size:13px;min-width:56px}
+#lang:hover{border-color:var(--accent)}
+.intro{display:grid;grid-template-columns:.89fr 1.11fr;gap:clamp(32px,5vw,74px);align-items:center;padding-block:clamp(42px,5.2vw,70px)}
+.eyebrow,.cap,.small,.gallery-label,.qno{font:13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.3px}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--accent);font-weight:bold}
+.eyebrow:before{content:"";width:23px;height:2px;background:#d75633}
+h1{font:normal clamp(50px,5.45vw,77px)/1.12 var(--serif);letter-spacing:-.056em;word-spacing:.055em;margin:14px 0 24px}
+.dot{color:#db4e25}
+.name-alt{display:block;font:500 21px/1.45 var(--sans);letter-spacing:.18em;word-spacing:normal;color:#5b5c54;margin-top:7px}
+html[lang="zh-CN"] h1{font:600 clamp(46px,4.6vw,64px)/1.22 var(--sans);letter-spacing:.055em}
+html[lang="zh-CN"] .name-alt{font:normal 24px/1.35 var(--serif);letter-spacing:-.025em}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.54;letter-spacing:-.48px}
+.lead em{font-family:var(--serif)}
+.note{margin-top:17px;color:#555950;line-height:1.69;font-size:17px}
+.contact{flex-wrap:wrap;gap:15px 22px;margin-top:31px;font-size:15px;font-style:normal}
+.contact a{display:inline-flex;align-items:center;gap:9px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+.contact .email{color:var(--accent)}
+.location{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.example{min-width:0}
+.cap{margin-bottom:12px;gap:8px;font-size:12px;letter-spacing:1.55px;color:#5a5a51}
+.cap b{font-weight:normal;color:var(--accent)}
+.stage{display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:14px;gap:3px;overflow:hidden}
+.frame{position:relative;background:#e7e2d8;min-width:0}
+.frame svg{width:100%;height:auto}
+.stage-label{position:absolute;z-index:1;left:0;top:5%;width:100%;text-align:center;font-weight:600;font-size:14px;color:#494942}
+#match .stage-label{color:#93351b}
+.bridge{position:absolute;left:50%;top:49%;width:44px;height:44px;border-radius:50%;background:var(--paper);transform:translate(-50%,-50%);display:grid;place-items:center}
+.query{flex-direction:column;align-items:flex-start;gap:13px;padding:18px 0 15px}
+.query-buttons{gap:7px;flex-wrap:wrap}
+.trigger{padding:7px 15px;gap:8px;border-radius:9em;border:1px solid #cfcec5;font-size:14px;font-weight:500;line-height:1.5}
+.trigger[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trigger[aria-pressed=false]:hover{border-color:#8b8c81}
+.trigger svg{width:15px;height:15px}
+.prompt{font:italic 21px/1.38 var(--serif);letter-spacing:-.32px}
+details{border-top:1px solid var(--rule)}
+summary{font-size:13px;cursor:pointer;color:#5a5d55;justify-content:space-between;padding-top:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary:after{content:"+";font-size:19px;line-height:1}
+details[open] summary:after{content:"−"}
+.gallery{display:grid;gap:7px;grid-template-columns:repeat(6,1fr);list-style:none;padding:0;margin:16px 0 10px}
+.gallery li{overflow:hidden;border-radius:6px}
+.gallery li.selected{outline:2px solid var(--accent);outline-offset:1px}
+.gallery svg{width:100%;height:auto}
+.explain{font-size:14px;color:var(--muted);line-height:1.62}
+.education{display:grid;grid-template-columns:1fr 2.5fr;align-items:center;gap:24px;border-top:1px solid var(--rule);padding-block:32px}
+.education dl{display:grid;grid-template-columns:1fr 1.75fr;gap:24px;margin:0}
+.education dl div+div{border-left:1px solid var(--rule);padding-left:clamp(22px,3vw,46px)}
+.education dt{color:var(--accent);font:13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.education dd{margin:6px 0 0;font-size:18px;font-weight:600;line-height:1.42;letter-spacing:-.32px;text-wrap:balance}
+.questions{padding:38px 0 48px;border-block:1px solid var(--rule)}
+h2{font:normal 36px/1.2 var(--serif);letter-spacing:-1.2px}
+.grid{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
+.grid article{position:relative}
+.qno{color:var(--accent);letter-spacing:0;margin-right:10px;font-size:14px}
+h3{font-size:18px;font-weight:600;letter-spacing:-.42px;margin-bottom:8px;line-height:1.4}
+.grid p{font-size:16px;color:#54564e;line-height:1.62}
+footer{gap:16px;padding:24px 0 34px;color:var(--muted);font-size:14px}
+footer a{white-space:nowrap}
+:lang(zh-CN) .prompt{font:18px/1.55 var(--sans)}
+:lang(zh-CN) h2{font:500 29px/1.4 var(--sans)}
+:lang(zh-CN) .lead,:lang(zh-CN) .note,:lang(zh-CN) .grid p{line-height:1.85;letter-spacing:0}
+@media(max-width:970px){
+  .education{grid-template-columns:1fr 3fr}.education dd{font-size:16px}.education dt{letter-spacing:0}
+  .intro{grid-template-columns:1fr 1.15fr;gap:30px}.lead{font-size:19px}.note{font-size:16px}
+  .trigger{font-size:13px;padding:6px 10px;gap:5px}.grid{gap:21px}.contact{margin-top:22px}
+  .prompt{font-size:19px}.bridge{width:34px;height:34px}
+}
+@media(max-width:800px){
+  .education{grid-template-columns:1fr;gap:20px}
+  .wrap{max-width:660px}header{height:70px}.intro,.grid{grid-template-columns:1fr}
+  .intro{gap:39px;padding:36px 0}.grid{gap:24px}h1{font-size:clamp(47px,10vw,67px);margin:12px 0 18px}
+  nav{gap:20px}nav a{font-size:14px}.trigger{padding:7px 13px}.query{padding-top:16px}
+  .questions{padding:32px 0 38px}.grid{margin-top:24px}h2{font-size:32px}
+}
+@media(max-width:510px){
+  .education dl{grid-template-columns:1fr;gap:19px}.education dl div+div{padding:0;border:0}
+  .education dd{font-size:17px}.education dt{letter-spacing:.6px}
+  nav .education-link{display:none}
+  .wrap{padding-inline:20px}.brand{font-size:16px;gap:8px}.brand svg{width:28px}
+  nav{gap:13px}nav .example-link{display:none}#lang{min-width:48px;padding:4px 10px}
+  .cap{letter-spacing:1px;font-size:11px}.stage-label{font-size:12px}
+  .query-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+  .trigger{padding:7px 0;font-size:13px;justify-content:center}
+  .prompt{font-size:19px}.eyebrow{font-size:12px}footer{font-size:13px}.bridge svg{width:20px}
+  .gallery{gap:5px}.lead{line-height:1.48}.note{line-height:1.58}
+}
+@media(max-width:385px){.trigger svg{display:none}.brand{font-size:15px}nav{gap:11px}.wrap{padding-inline:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.trigger{transition:background-color .16s,color .16s}}
+</style>
+</head>
+<body id="top">
+<!-- Original vector illustrations for a fixed collection of table lamps. -->
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="studio" x1="0" y1="0" x2=".96" y2="1">
+    <stop stop-color="#f4f2e9"/><stop offset=".54" stop-color="#e9e5dc"/><stop offset="1" stop-color="#d6d1c6"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#e2ddd1" stop-opacity="0"/><stop offset="1" stop-color="#f3eee3"/>
+  </linearGradient>
+  <radialGradient id="red" cx=".29" cy=".18" r=".96">
+    <stop stop-color="#ff966b"/><stop offset=".25" stop-color="#f76537"/><stop offset=".6" stop-color="#df411b"/><stop offset=".85" stop-color="#b92c13"/><stop offset=".97" stop-color="#9f260e"/><stop offset="1" stop-color="#b63515"/>
+  </radialGradient>
+  <radialGradient id="blue" cx=".29" cy=".18" r=".96">
+    <stop stop-color="#86b4fb"/><stop offset=".23" stop-color="#518ee9"/><stop offset=".6" stop-color="#2d62b8"/><stop offset=".84" stop-color="#1c448b"/><stop offset=".97" stop-color="#173569"/><stop offset="1" stop-color="#244478"/>
+  </radialGradient>
+  <linearGradient id="ceramic">
+    <stop stop-color="#c9c4b6"/><stop offset=".12" stop-color="#f3f0e3"/><stop offset=".27" stop-color="#fffdf6"/><stop offset=".48" stop-color="#e8e2d3"/><stop offset=".74" stop-color="#bcb3a1"/><stop offset=".9" stop-color="#aca494"/><stop offset="1" stop-color="#d0c8b8"/>
+  </linearGradient>
+  <linearGradient id="brass">
+    <stop stop-color="#8a5523"/><stop offset=".12" stop-color="#db9e3e"/><stop offset=".23" stop-color="#ffe5a2"/><stop offset=".39" stop-color="#e0aa4d"/><stop offset=".64" stop-color="#aa641e"/><stop offset=".81" stop-color="#794114"/><stop offset=".94" stop-color="#b37b2b"/><stop offset="1" stop-color="#d9af6a"/>
+  </linearGradient>
+  <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#403120" stop-opacity=".6"/><stop offset=".6" stop-color="#815331" stop-opacity=".06"/><stop offset="1" stop-color="#fff0d8" stop-opacity=".28"/>
+  </linearGradient>
+  <radialGradient id="light">
+    <stop stop-color="#fffcde"/><stop offset=".75" stop-color="#ffe2a5"/><stop offset="1" stop-color="#f3a76d"/>
+  </radialGradient>
+  <radialGradient id="blur">
+    <stop stop-color="#423628" stop-opacity=".8"/><stop offset=".46" stop-color="#494235" stop-opacity=".44"/><stop offset="1" stop-color="#605342" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="shine"><stop stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="room">
+    <path fill="url(#studio)" d="M0 0h300v310H0z"/><path fill="url(#desk)" d="M0 165h300v145H0z"/>
+    <ellipse cx="200" cy="259" rx="132" ry="23" fill="url(#blur)" opacity=".51" transform="rotate(-3 200 259)"/>
+    <ellipse cx="154" cy="263" rx="77" ry="13" fill="url(#blur)"/>
+    <ellipse cx="150" cy="263" rx="54" ry="7" fill="#615242" opacity=".39"/>
+  </g>
+  <path id="foot" d="M136 147h28c-2 37-2 57 3 74 5 16 30 17 35 29 2 4 2 10 0 12-10 9-93 9-104 0-2-3-2-8 0-12 5-12 30-13 35-29 5-17 5-37 3-74Z"/>
+  <g id="plinth">
+    <use href="#foot"/><use href="#foot" fill="url(#fall)"/>
+    <path d="M97 258c4 13 102 13 106 0" fill="none" stroke="#55442c" opacity=".2"/>
+    <path d="M111 245c13-8 16-9 21-12" stroke="#fff" stroke-linecap="round" stroke-width="2.5" opacity=".45"/>
+  </g>
+  <g id="rim">
+    <ellipse cx="150" cy="163" rx="94.8" ry="13.3" fill="#7c4626"/>
+    <ellipse cx="150" cy="163" rx="91.2" ry="11.6" fill="url(#light)"/>
+  </g>
+  <g id="dome">
+    <path d="M55 163c0-55 39-99 95-99s95 44 95 99c-18 9-172 9-190 0Z"/>
+    <ellipse cx="101" cy="94" rx="20" ry="6" fill="url(#shine)" transform="rotate(-34 101 94)"/>
+    <path d="M56 162c19 8 169 8 188 0" stroke="#fff" stroke-width="1.2" opacity=".23" fill="none"/>
+  </g>
+  <g id="cone">
+    <path d="M55 163 115 72q35-10 70 0l60 91c-18 9-172 9-190 0Z"/>
+    <ellipse cx="150" cy="72" rx="35" ry="4.5" fill="#ffddd0" opacity=".38"/>
+    <ellipse cx="150" cy="71" rx="32" ry="3.3" fill="#622e22" opacity=".48"/>
+    <path d="M56 162c19 8 169 8 188 0" stroke="#fff" stroke-width="1.2" opacity=".23" fill="none"/>
+  </g>
+  <g id="red-dome"><use href="#dome" fill="url(#red)"/></g>
+  <g id="blue-dome"><use href="#dome" fill="url(#blue)"/></g>
+  <g id="red-cone"><use href="#cone" fill="url(#red)"/></g>
+  <g id="blue-cone"><use href="#cone" fill="url(#blue)"/></g>
+  <g id="reference"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#ceramic)"/><use href="#red-dome"/></g>
+  <g id="A"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#brass)"/><use href="#blue-cone"/></g>
+  <g id="B"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#ceramic)"/><use href="#red-cone"/></g>
+  <g id="C"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#ceramic)"/><use href="#blue-dome"/></g>
+  <g id="D"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#brass)"/><use href="#red-dome"/></g>
+  <g id="E"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#ceramic)"/><use href="#blue-cone"/></g>
+  <g id="F"><use href="#room"/><use href="#rim"/><use href="#plinth" fill="url(#brass)"/><use href="#blue-dome"/></g>
+</defs>
+</svg>
+<div class="wrap">
+<header>
+  <a href="#top" class="brand">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect x="2" y="9" rx="5" width="24" height="24" fill="#262723"/><circle cx="23.5" cy="12.5" r="11.5" fill="#e3542d"/><path d="M12.55 9H21a5 5 0 0 1 5 5v9.73A11.5 11.5 0 0 1 12.55 9" fill="#ff936a"/></svg>
+    <span data-zh="王笑宇">Xiaoyu Wang</span>
+  </a>
+  <nav aria-label="Navigation">
+    <a href="#example" class="example-link" data-zh="检索示例">CIR demo</a>
+    <a href="#education" class="education-link" data-zh="教育经历">Education</a>
+    <a href="#research" data-zh="研究兴趣">Research</a>
+    <button type="button" id="lang" lang="zh-CN" aria-label="切换至中文">中文</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <section aria-labelledby="name">
+      <div class="eyebrow" data-zh="同济大学">Tongji University</div>
+      <h1 id="name"><span data-zh="王笑宇">Xiaoyu Wang</span><span class="dot" aria-hidden="true">.</span><span class="name-alt" lang="zh-CN" data-zh="Xiaoyu Wang">王笑宇</span></h1>
+      <p class="lead" data-zh="我的研究兴趣包括组合图像检索（CIR）和机器人技术。">My research interests include <em>composed image retrieval</em> (CIR) and robotics.</p>
+      <p class="note" data-zh="找图时，我们往往能指着一张参考图说清想改哪里，却很难从头描述理想的结果。我想知道，检索系统如何判断哪些细节应该保留。">When you search with a photo and a few words, you usually describe what you want to change. I’m interested in how a system can use the photo to infer which details to keep.</p>
+      <address class="contact">
+        <a href="https://github.com/XiaoyuWang-AI" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          GitHub ↗
+        </a>
+        <span class="location">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M17 8c0 5-7 10.5-7 10.5S3 13 3 8a7 7 0 1 1 14 0Z"/><circle cx="10" cy="8" r="2.4"/></svg>
+          <span data-zh="中国，上海">Shanghai, China</span>
+        </span>
+        <!--PUBLIC_EMAIL-->
+      </address>
+    </section>
+    <figure class="example" id="example" aria-labelledby="demo-caption">
+      <figcaption class="cap" id="demo-caption"><b data-zh="图 01">Fig. 01</b><span data-zh="组合图像检索">Composed image retrieval</span></figcaption>
+      <div class="stage">
+        <div class="frame">
+          <div class="stage-label" data-zh="参考图">Reference</div>
+          <svg role="img" aria-label="Red dome lamp with an ivory base" viewBox="0 0 300 310"><use href="#reference"/></svg>
+        </div>
+        <div class="frame" id="match">
+          <div class="stage-label" data-zh="最佳匹配">Top match</div>
+          <svg role="img" aria-label="Blue dome lamp with an ivory base" viewBox="0 0 300 310"><use href="#C"/></svg>
+        </div>
+        <div class="bridge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </div>
+      </div>
+      <div class="query">
+        <p class="prompt" aria-live="polite" aria-atomic="true" id="sentence">“Find one like this with a blue shade.”</p>
+        <div class="query-buttons" role="group" aria-label="Choose a search instruction">
+          <button type="button" class="trigger" aria-pressed="true" data-key="color"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="#588fe6"/></svg><span data-zh="蓝色灯罩">Blue shade</span></button>
+          <button type="button" class="trigger" aria-pressed="false" data-key="shape"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h6l4 10H1Z" fill="#e4532e"/></svg><span data-zh="锥形灯罩">Cone shade</span></button>
+          <button type="button" class="trigger" aria-pressed="false" data-key="base"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v6c0 3 5 2 5 6H1c0-4 5-3 5-6Z" fill="#c08b39"/></svg><span data-zh="黄铜底座">Brass base</span></button>
+        </div>
+      </div>
+      <details>
+        <summary><span data-zh="查看 6 张候选图与匹配规则">See all 6 candidates and the matching rule</span></summary>
+        <ol class="gallery" aria-label="Candidate images"></ol>
+        <p class="explain" data-zh="这是一个按属性匹配的示例。程序先筛选符合文字条件的候选图，再比较其余两个属性与参考图的一致程度。六张图都已预先绘制，示例不调用模型，也不生成图片。">This illustration uses a fixed gallery. It filters six drawings by the requested change, then ranks them by how many of the other two features match the reference. No images are generated and no trained model is involved.</p>
+      </details>
+      <noscript>Static example. JavaScript enables the other two queries and the candidate gallery.</noscript>
+    </figure>
+  </div>
+  <section class="education" id="education" aria-labelledby="education-title">
+    <h2 id="education-title" data-zh="教育经历">Education</h2>
+    <dl>
+      <div>
+        <dt data-zh="硕士">Master’s studies</dt>
+        <dd data-zh="同济大学">Tongji University</dd>
+      </div>
+      <div>
+        <dt data-zh="本科">Undergraduate studies</dt>
+        <dd data-zh="香港中文大学（深圳）">The Chinese University of Hong Kong, Shenzhen</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="questions" id="research">
+    <h2 data-zh="我关心的研究问题">Research questions</h2>
+    <div class="grid">
+      <article><h3><span class="qno">01</span><span data-zh="修改的是哪一部分？">What should change?</span></h3>
+        <p data-zh="“蓝色灯罩”和“蓝色底座”都包含蓝色。模型怎样把颜色和正确的部件对应起来？">“Blue shade” and “blue base” share a color. How can a model link the word “blue” to the right part of the lamp?</p>
+      </article>
+      <article><h3><span class="qno">02</span><span data-zh="哪些细节需要保留？">What should stay?</span></h3>
+        <p data-zh="用户可能只说了想换灯罩的颜色。模型如何判断原图中灯罩的弧度和底座的材质仍然重要？">A query may mention only color. How can a model infer that the curve of the shade and the material of the base still matter?</p>
+      </article>
+      <article><h3><span class="qno">03</span><span data-zh="如何排列相近的结果？">Which match is closer?</span></h3>
+        <p data-zh="两盏灯都有蓝色灯罩，一盏换了底座，另一盏换了灯罩形状。哪张图应该排在前面？">Two lamps have blue shades. One has a different base and the other a different silhouette. Which should rank higher?</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><span data-zh="王笑宇 · 同济大学">Xiaoyu Wang · Tongji University</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+</div>
+<script>
+'use strict';
+const one = sel => document.querySelector(sel);
+const all = sel => [...document.querySelectorAll(sel)];
+const reference = {color:'red', shape:'dome', base:'ivory'};
+const gallery = [
+  ['A','blue','cone','brass'],['B','red','cone','ivory'],['C','blue','dome','ivory'],
+  ['D','red','dome','brass'],['E','blue','cone','ivory'],['F','blue','dome','brass']
+].map(([id,color,shape,base]) => ({id,color,shape,base}));
+const queries = {
+  color:['blue','“Find one like this with a blue shade.”','“找一盏类似的，但灯罩要蓝色的。”'],
+  shape:['cone','“Find one like this with a cone-shaped shade.”','“找一盏类似的，但灯罩要锥形的。”'],
+  base:['brass','“Find one like this with a brass base.”','“找一盏类似的，但底座要黄铜的。”']
+};
+const zhLabels = {red:'红色',blue:'蓝色',cone:'锥形',dome:'圆顶',ivory:'象牙白',brass:'黄铜'};
+let zh = false, key = 'color';
+function describe(item){
+  const {color,shape,base} = item;
+  return zh ? zhLabels[color]+zhLabels[shape]+'灯罩，'+zhLabels[base]+'底座'
+            : color+' '+shape+' shade, '+base+' base';
+}
+function selectQuery(k){
+  key = k;
+  const [wanted,en,cn] = queries[k];
+  const keep = Object.keys(reference).filter(f=>f!==k);
+  const score = item => keep.filter(f=>item[f]===reference[f]).length;
+  const best = gallery.filter(item=>item[k]===wanted).sort((a,b)=>score(b)-score(a))[0];
+  one('#match use').setAttribute('href','#'+best.id);
+  one('#match svg').setAttribute('aria-label',describe(best));
+  one('#sentence').textContent = zh ? cn : en;
+  all('.trigger').forEach(b=>b.setAttribute('aria-pressed',String(k===b.dataset.key)));
+  all('.gallery li').forEach((li,i)=>{
+    const current = gallery[i].id === best.id;
+    li.classList.toggle('selected',current);
+    const title = describe(gallery[i])+(current ? (zh?'（最佳匹配）':' (top match)') : '');
+    li.setAttribute('title',title);
+    li.querySelector('svg').setAttribute('aria-label',title);
+  });
+}
+for(const item of gallery){
+  const li = document.createElement('li');
+  li.innerHTML = '<svg viewBox="0 0 300 310" role="img"><use href="#'+item.id+'"/></svg>';
+  one('.gallery').append(li);
+}
+all('.trigger').forEach(b=>b.addEventListener('click',()=>selectQuery(b.dataset.key)));
+const localized = all('[data-zh]').map(el=>[el,el.innerHTML]);
+one('#lang').addEventListener('click',()=>{
+  zh=!zh;
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=zh?'王笑宇（Xiaoyu Wang）· 同济大学':'Xiaoyu Wang (王笑宇) · Tongji University';
+  one('.name-alt').lang=zh?'en':'zh-CN';
+  for(const [node,en] of localized){
+    if(zh) node.textContent=node.dataset.zh;
+    else node.innerHTML=en;
+  }
+  one('#lang').textContent=zh?'EN':'中文';
+  one('#lang').lang=zh?'en':'zh-CN';
+  one('#lang').setAttribute('aria-label',zh?'Switch to English':'切换至中文');
+  one('.frame svg').setAttribute('aria-label',describe(reference));
+  one('.gallery').setAttribute('aria-label',zh?'候选图库':'Candidate images');
+  one('.query-buttons').setAttribute('aria-label',zh?'选择检索条件':'Choose a search instruction');
+  one('nav').setAttribute('aria-label',zh?'导航':'Navigation');
+  selectQuery(key);
+});
+selectQuery(key);
+</script>
+</body>
+</html>
